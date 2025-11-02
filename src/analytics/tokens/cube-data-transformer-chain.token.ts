@@ -1,0 +1,3 @@
+export const CUBE_DATA_TRANSFORMER_CHAIN = Symbol(
+  'CUBE_DATA_TRANSFORMER_CHAIN',
+);
