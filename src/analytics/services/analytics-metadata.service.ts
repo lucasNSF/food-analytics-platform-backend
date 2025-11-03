@@ -52,6 +52,17 @@ export class AnalyticsMetadataService {
     return metadata;
   }
 
+  async getDistinctValuesOf(field: string) {
+    const { data: responseData } = await firstValueFrom(
+      this.cubeApiService.loadAnalyticsQuery({
+        dimensions: [field],
+        limit: 100,
+      }),
+    );
+
+    return responseData.data;
+  }
+
   private mapMemberData(memberData: MemberData[]): ReportMemberMetadata[] {
     return memberData.reduce((memberMetadata: ReportMemberMetadata[], data) => {
       if (data.public) {

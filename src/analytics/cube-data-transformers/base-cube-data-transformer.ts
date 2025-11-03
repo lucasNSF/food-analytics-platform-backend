@@ -1,4 +1,5 @@
 import { ICubeDataTransformer } from '../contracts/cube-data-transformer.contract';
+import { AnalyticsMetricPayload } from '../types/analytics-metric-payload';
 
 export abstract class BaseCubeDataTransformer implements ICubeDataTransformer {
   private nextTransformer: ICubeDataTransformer | null = null;
@@ -9,9 +10,10 @@ export abstract class BaseCubeDataTransformer implements ICubeDataTransformer {
 
   async transform(
     cubeData: Record<string, string | number>,
+    payload: AnalyticsMetricPayload,
   ): Promise<Record<string, string | number>> {
     if (this.nextTransformer) {
-      return await this.nextTransformer.transform(cubeData);
+      return await this.nextTransformer.transform(cubeData, payload);
     }
 
     return cubeData;

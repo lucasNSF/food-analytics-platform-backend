@@ -21,6 +21,8 @@ import { ICubeMetricParser } from './contracts/cube-metric-parser.contract';
 import { CubeMetricParserService } from './services/cube-metric-parser.service';
 import { KpiMetricParser } from './cube-metric-parsers/kpi-metric-parser';
 import { TableMetricParser } from './cube-metric-parsers/table-metric-parser';
+import { CurrencyTransformer } from './cube-data-transformers/currency-transformer';
+import { RoundNumericValuesTransformer } from './cube-data-transformers/round-numeric-values-transformer';
 
 @Module({
   controllers: [AnalyticsController],
@@ -35,6 +37,8 @@ import { TableMetricParser } from './cube-metric-parsers/table-metric-parser';
     CubeDataTransformer,
     QueryRunnerService,
     DayOfWeekTransformer,
+    CurrencyTransformer,
+    RoundNumericValuesTransformer,
     CubeMetricParserService,
     PieChartParser,
     SimpleXYChartParser,
@@ -44,10 +48,22 @@ import { TableMetricParser } from './cube-metric-parsers/table-metric-parser';
     TableMetricParser,
     {
       provide: CUBE_DATA_TRANSFORMER_CHAIN,
-      useFactory: (dayOfWeekTransformer: DayOfWeekTransformer) => {
+      useFactory: (
+        dayOfWeekTransformer: DayOfWeekTransformer,
+        currencyTransformer: CurrencyTransformer,
+        roundNumericValuesTransformer: RoundNumericValuesTransformer,
+      ) => {
+        dayOfWeekTransformer.setNext(roundNumericValuesTransformer);
+
+        roundNumericValuesTransformer.setNext(currencyTransformer);
+
         return dayOfWeekTransformer;
       },
-      inject: [DayOfWeekTransformer],
+      inject: [
+        DayOfWeekTransformer,
+        CurrencyTransformer,
+        RoundNumericValuesTransformer,
+      ],
     },
     {
       provide: CHART_PARSERS,

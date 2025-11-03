@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { BaseCubeDataTransformer } from './base-cube-data-transformer';
 import { AnalyticsMetadataService } from '../services/analytics-metadata.service';
+import { AnalyticsMetricPayload } from '../types/analytics-metric-payload';
 
 @Injectable()
 export class DayOfWeekTransformer extends BaseCubeDataTransformer {
@@ -12,6 +13,7 @@ export class DayOfWeekTransformer extends BaseCubeDataTransformer {
 
   async transform(
     cubeData: Record<string, string | number>,
+    payload: AnalyticsMetricPayload,
   ): Promise<Record<string, string | number>> {
     const metadata = await this.analyticsMetadataService.getMetadata();
     const targetAttributes: string[] = [];
@@ -33,7 +35,7 @@ export class DayOfWeekTransformer extends BaseCubeDataTransformer {
       }
     });
 
-    return await super.transform(transformedData);
+    return await super.transform(transformedData, payload);
   }
 
   private mapIndexToDay(index: number): string {

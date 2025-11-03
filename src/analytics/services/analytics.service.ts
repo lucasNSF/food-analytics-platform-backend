@@ -18,7 +18,7 @@ export class AnalyticsService {
     const { cubeQuery, translatedPayload } =
       this.queryBuilderService.buildQuery(payload);
 
-    const data = await this.queryRunnerService.runQuery(cubeQuery);
+    const data = await this.queryRunnerService.runQuery(cubeQuery, payload);
 
     const metric = this.cubeMetricParserService.mountMetric(
       translatedPayload,
@@ -26,6 +26,10 @@ export class AnalyticsService {
     );
 
     return metric;
+  }
+
+  async getDistinctValuesOf(field: string) {
+    return await this.analyticsMetadataService.getDistinctValuesOf(field);
   }
 
   async getMetadata() {
