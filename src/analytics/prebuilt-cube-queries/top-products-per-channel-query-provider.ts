@@ -10,7 +10,8 @@ export class TopProductsPerChannelQueryProvider
   ): AnalyticsMetricPayload {
     return {
       reportContext: 'topProductsPerChannel',
-      visualizationType,
+      visualizationType: visualizationType ?? 'table',
+      metrics: [],
       dimensions: [
         {
           attribute: 'top_products_per_channel.channel_name',

@@ -11,7 +11,7 @@ export class AverageTicketByChannelQueryProvider
     return {
       reportContext: 'averageTicketByChannel',
       dateFilter,
-      visualizationType,
+      visualizationType: visualizationType ?? 'table',
       dimensions: [
         {
           attribute: 'orders_view.channels_name',

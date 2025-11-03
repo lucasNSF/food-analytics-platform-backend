@@ -11,7 +11,7 @@ export class AverageDeliveryTimeByDayQueryProvider
     return {
       reportContext: 'averageDeliveryTimeByDay',
       dateFilter,
-      visualizationType,
+      visualizationType: visualizationType ?? 'area',
       dimensions: [
         {
           attribute: 'orders_view.order_day_of_week',

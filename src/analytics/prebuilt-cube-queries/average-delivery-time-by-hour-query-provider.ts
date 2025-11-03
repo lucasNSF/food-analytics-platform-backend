@@ -11,7 +11,7 @@ export class AverageDeliveryTimeByHourQueryProvider
     return {
       reportContext: 'averageDeliveryTimeByHour',
       dateFilter,
-      visualizationType,
+      visualizationType: visualizationType ?? 'area',
       dimensions: [
         {
           attribute: 'orders_view.order_hour_of_day',

@@ -11,7 +11,7 @@ export class AverageTicketByStoreQueryProvider
     return {
       reportContext: 'averageTicketByStore',
       dateFilter,
-      visualizationType,
+      visualizationType: visualizationType ?? 'table',
       dimensions: [
         {
           attribute: 'orders_view.stores_name',
