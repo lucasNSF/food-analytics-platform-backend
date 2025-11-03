@@ -7,7 +7,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   app.enableCors({
-    origin: ['http://localhost:4200'],
+    origin: ['http://localhost:8080', 'http://localhost:4200'],
   });
 
   await app.listen(process.env.PORT ?? 3000, () => {
