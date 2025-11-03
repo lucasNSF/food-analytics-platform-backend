@@ -26,7 +26,7 @@ export class CurrencyTransformer extends BaseCubeDataTransformer {
     ];
 
     if (
-      !payload.visualizationType ||
+      payload.visualizationType &&
       invalidVisualizationTypes.includes(payload.visualizationType)
     ) {
       return await super.transform(cubeData, payload);

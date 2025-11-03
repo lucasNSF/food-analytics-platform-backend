@@ -58,7 +58,9 @@ const customDateFilterSchema = z.object({
 
 const schema = z.object({
   reportContext: z.string(),
-  visualizationType: z.enum(['pie', 'bar', 'line', 'area', 'table', 'kpi']),
+  visualizationType: z
+    .enum(['pie', 'bar', 'line', 'area', 'table', 'kpi'])
+    .optional(),
   metrics: z.array(reportMemberMetadataSchema).optional(),
   dimensions: z.array(dimensionPayloadSchema).optional(),
   filters: z

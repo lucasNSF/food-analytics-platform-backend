@@ -19,6 +19,13 @@ export class AnalyticsController {
     return { metadata };
   }
 
+  @Get('prebuilt-reports')
+  getPrebuiltReports() {
+    const reports = this.analyticsService.getPrebuiltReportContexts();
+
+    return { reports };
+  }
+
   @Post()
   async createMetric(@Body() body: CreateMetricDTO) {
     const result = await this.analyticsService.generateMetric(body);
